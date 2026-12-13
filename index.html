@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ICEB Live Funds Tracker</title>
+<title>Live Funds Tracker</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&display=swap" rel="stylesheet">
 <style>
@@ -21,15 +21,17 @@
   main{width:min(1100px,100%)}
   .top{display:flex;justify-content:space-between;align-items:flex-start;gap:20px}
   .donate{background:#fff;border-radius:16px;padding:10px 10px 8px;text-align:center;flex:none;color:#832f3a}
-  .donate img{display:block;width:clamp(84px,12vw,150px);height:auto;image-rendering:pixelated;image-rendering:crisp-edges;background:#fff}
+  .donate img{display:block;width:clamp(84px,10vw,130px);height:auto;image-rendering:pixelated;image-rendering:crisp-edges;background:#fff}
   .donate span{display:block;font-weight:800;font-size:clamp(14px,1.8vw,22px);margin-top:6px}
   .brand{display:inline-flex;align-items:center;background:#fff;border-radius:16px;padding:10px 18px;margin-bottom:clamp(16px,2.5vw,28px)}
   .brand img{display:block;height:clamp(40px,7vw,80px);width:auto;max-width:100%}
   h1{font-weight:500;font-size:clamp(20px,2.6vw,30px);margin:0 0 .6em;color:var(--muted)}
-  .raised{font-weight:800;font-size:clamp(56px,12vw,150px);line-height:.95;letter-spacing:-.03em;color:var(--donated)}
-  .raised small{display:block;font-size:clamp(16px,2vw,24px);font-weight:500;letter-spacing:0;color:var(--muted);margin-top:.5em}
+  .raised{font-weight:800;font-size:clamp(48px,9vw,112px);line-height:.95;letter-spacing:-.03em;color:var(--donated)}
+  .raised{margin-bottom:clamp(40px,6vw,80px)}
+  .raised small{display:block;font-size:clamp(15px,1.8vw,22px);font-weight:500;letter-spacing:0;color:var(--muted);margin-top:.7em}
   .content{display:grid;grid-template-columns:1fr auto;gap:clamp(24px,5vw,72px);align-items:center}
-  .meter{display:flex;gap:10px;height:clamp(340px,58vh,560px);margin:14px clamp(40px,5vw,64px) 14px 0}
+  .meterarea{display:flex;align-items:flex-end;gap:clamp(64px,7vw,96px);margin:14px 0}
+  .meter{display:flex;gap:10px;height:clamp(340px,58vh,560px)}
   .scale{position:relative;width:3.6em;height:100%;font-size:clamp(12px,1.4vw,16px);color:var(--muted)}
   .scale .tick{position:absolute;right:0;transform:translateY(50%);white-space:nowrap}
   .barwrap{position:relative;height:100%}
@@ -42,17 +44,17 @@
   .seg{width:100%;height:0;transition:height 1.2s cubic-bezier(.22,.8,.3,1)}
   .goalmark{position:absolute;left:-8px;right:-8px;height:0;border-top:3px dashed #fff;z-index:3;display:none}
   .goalmark span{position:absolute;left:calc(100% + 8px);top:0;transform:translateY(-50%);font-size:clamp(12px,1.4vw,16px);color:var(--ink);font-weight:500}
-  @media (max-width:720px){.content{grid-template-columns:1fr}.meter{justify-self:center;margin-right:50px}}
+  @media (max-width:720px){.content{grid-template-columns:1fr}.meterarea{justify-self:center;gap:64px}}
   .seg.donated{background:var(--donated)}
   .seg.pledged{
     background:repeating-linear-gradient(135deg,var(--pledged) 0 12px,#c99532 12px 24px);
   }
-  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(12px,3vw,40px)}
-  .stat .label{display:flex;align-items:center;gap:.5em;color:var(--muted);font-size:clamp(14px,1.6vw,20px)}
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(20px,3.5vw,56px)}
+  .stat .label{display:flex;align-items:center;gap:.5em;color:var(--muted);font-size:clamp(14px,1.5vw,18px)}
   .dot{width:.8em;height:.8em;border-radius:50%;background:var(--muted)}
   .dot.d{background:var(--donated)} .dot.p{background:var(--pledged)}
-  .stat .value{font-weight:800;font-size:clamp(24px,4.4vw,56px);letter-spacing:-.02em;margin-top:.15em}
-  .stat .pct{color:var(--muted);font-size:clamp(13px,1.4vw,18px)}
+  .stat .value{font-weight:800;font-size:clamp(22px,3.2vw,42px);letter-spacing:-.02em;margin-top:.35em}
+  .stat .pct{color:var(--muted);font-size:clamp(13px,1.3vw,17px);margin-top:.4em}
   .status{margin-top:clamp(20px,3vw,40px);color:var(--muted);font-size:14px;min-height:1.4em}
   .status.err{color:#ffd9cf;font-weight:500}
   .goal-hit .raised{color:var(--pledged)}
@@ -64,11 +66,7 @@
   <div class="top">
     <div>
       <div class="brand" id="brand"><img id="logo" alt="Logo" referrerpolicy="no-referrer"></div>
-      <h1 id="title">ICEB Fundraising Event</h1>
-    </div>
-    <div class="donate">
-      <img alt="QR code to donate" src="data:image/png;base64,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">
-      <span>Donate now</span>
+      <h1 id="title">Fundraising Event</h1>
     </div>
   </div>
   <div class="content">
@@ -80,6 +78,7 @@
     <div class="stat"><div class="label"><span class="dot"></span>Goal</div><div class="value" id="vG">$0</div><div class="pct" id="pG"></div></div>
   </div>
     </div>
+    <div class="meterarea">
     <div class="meter">
       <div class="scale" id="scale"></div>
       <div class="barwrap">
@@ -89,6 +88,11 @@
         </div>
         <div class="goalmark" id="goalmark"><span>Goal</span></div>
       </div>
+    </div>
+      <div class="donate">
+        <img alt="QR code to donate" src="data:image/png;base64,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">
+        <span>Donate now</span>
+    </div>
     </div>
   </div>
 
