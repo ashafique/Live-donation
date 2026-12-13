@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Live Funds Tracker</title>
+<title>ICEB Live Funds Tracker</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&display=swap" rel="stylesheet">
 <style>
   :root{
-    --bg:#0e2a2f; --track:#1c4249; --ink:#f3efe6; --muted:#9fb8b9;
-    --donated:#3ddc97; --pledged:#f2b134;
+    --bg:#832f3a; --track:#5e1f28; --ink:#fbf5ec; --muted:#e3bfc4;
+    --donated:#fbf5ec; --pledged:#e9b44c;
   }
   *{box-sizing:border-box}
   html,body{margin:0;height:100%}
@@ -19,7 +19,7 @@
     display:flex; align-items:center; justify-content:center; padding:4vw;
   }
   main{width:min(1100px,100%)}
-  .brand{display:inline-flex;align-items:center;background:#f3efe6;border-radius:16px;padding:10px 18px;margin-bottom:clamp(16px,2.5vw,28px)}
+  .brand{display:inline-flex;align-items:center;background:#fff;border-radius:16px;padding:10px 18px;margin-bottom:clamp(16px,2.5vw,28px)}
   .brand img{display:block;height:clamp(40px,7vw,80px);width:auto;max-width:100%}
   h1{font-weight:500;font-size:clamp(20px,2.6vw,30px);margin:0 0 .6em;color:var(--muted)}
   .raised{font-weight:800;font-size:clamp(56px,12vw,150px);line-height:.95;letter-spacing:-.03em;color:var(--donated)}
@@ -31,7 +31,7 @@
   .seg{height:100%;width:0;transition:width 1.2s cubic-bezier(.22,.8,.3,1)}
   .seg.donated{background:var(--donated)}
   .seg.pledged{
-    background:repeating-linear-gradient(135deg,var(--pledged) 0 12px,#d99a22 12px 24px);
+    background:repeating-linear-gradient(135deg,var(--pledged) 0 12px,#c99532 12px 24px);
   }
   .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(12px,3vw,40px)}
   .stat .label{display:flex;align-items:center;gap:.5em;color:var(--muted);font-size:clamp(14px,1.6vw,20px)}
@@ -40,15 +40,15 @@
   .stat .value{font-weight:800;font-size:clamp(24px,4.4vw,56px);letter-spacing:-.02em;margin-top:.15em}
   .stat .pct{color:var(--muted);font-size:clamp(13px,1.4vw,18px)}
   .status{margin-top:clamp(20px,3vw,40px);color:var(--muted);font-size:14px;min-height:1.4em}
-  .status.err{color:#ff8a7a}
+  .status.err{color:#ffd9cf;font-weight:500}
   .goal-hit .raised{color:var(--pledged)}
   @media (prefers-reduced-motion:reduce){.seg{transition:none}}
 </style>
 </head>
 <body>
 <main>
-  <div class="brand" id="brand"><img id="logo" alt="Logo"></div>
-  <h1 id="title">Fundraising Event</h1>
+  <div class="brand" id="brand"><img id="logo" alt="Logo" referrerpolicy="no-referrer"></div>
+  <h1 id="title">Islamic Center of East Brunswick Gala 2026</h1>
   <div class="raised" aria-live="polite"><span id="donatedBig">$0</span><small id="sub">donated so far</small></div>
 
   <div class="bar" role="progressbar" aria-label="Funds progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="bar">
@@ -68,7 +68,7 @@
 <script>
 /* ============ SETTINGS: edit these ============ */
 const CONFIG = {
-  SHEET_ID: "",          // the long ID in your Google Sheet URL: /spreadsheets/d/<THIS PART>/edit
+  SHEET_ID: "1FKYjuRkISOBv2tEUmvH24CUGn76zwQJo0AbUi0ORvB0",          // the long ID in your Google Sheet URL: /spreadsheets/d/<THIS PART>/edit
   SHEET_TAB: "Sheet1",   // the name of the tab that holds the numbers
   TITLE: "Fundraising Event",
   LOGO_URL: "https://www.icebnj.net/wp-content/uploads/2025/01/cropped-logo-1.png",
@@ -90,7 +90,7 @@ const SHEET_TAB = q.get("tab") || CONFIG.SHEET_TAB;
 document.getElementById("title").textContent = q.get("title") || CONFIG.TITLE;
 
 const logo = document.getElementById("logo");
-logo.onerror = () => document.getElementById("brand").remove();   // hide if the image can't load
+logo.onerror = () => { document.getElementById("brand").innerHTML = "<span style=\"color:#832f3a;font-weight:800\">Logo not loading: save it next to this file as logo.png and set LOGO_URL to \"logo.png\"</span>"; };
 logo.src = CONFIG.LOGO_URL;
 
 const $ = id => document.getElementById(id);
